@@ -7,6 +7,16 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "konnect — Meet People Nearby Right Now" },
+      { name: "description", content: "Find people and groups near you or at an event. Connect briefly, meet in real life, and let your temporary profile expire automatically." },
+      { property: "og:title", content: "konnect — Meet People Nearby Right Now" },
+      { property: "og:description", content: "Find people and groups near you or at an event. Connect briefly, meet in real life, and let your temporary profile expire automatically." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Landing,
 });
 

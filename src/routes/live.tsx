@@ -18,7 +18,19 @@ function socialUrl(s: string): string {
   return `https://${v}`;
 }
 
-export const Route = createFileRoute("/live")({ component: LivePage });
+export const Route = createFileRoute("/live")({
+  head: () => ({
+    meta: [
+      { title: "Live Discovery — konnect" },
+      { name: "description", content: "Discover active people and groups nearby, send connection requests, and join real-world meetups." },
+      { property: "og:title", content: "Live Discovery — konnect" },
+      { property: "og:description", content: "Discover active people and groups nearby, send connection requests, and join real-world meetups." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: LivePage,
+});
 
 const sb = supabase as any;
 

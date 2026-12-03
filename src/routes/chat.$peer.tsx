@@ -8,6 +8,16 @@ import { useLiveLocation } from "@/lib/useLiveLocation";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/chat/$peer")({
+  head: () => ({
+    meta: [
+      { title: "Private Chat — konnect" },
+      { name: "description", content: "Chat briefly with a nearby connection on konnect. Messages are temporary and expire with your session." },
+      { property: "og:title", content: "Private Chat — konnect" },
+      { property: "og:description", content: "Chat briefly with a nearby connection on konnect. Messages are temporary and expire with your session." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: ChatPage,
 });
 

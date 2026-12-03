@@ -6,7 +6,19 @@ import { getMode, getSessionId, setMode, saveProfile, loadProfile } from "@/lib/
 import { reverseGeocode } from "@/lib/dist";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/start")({ component: StartPage });
+export const Route = createFileRoute("/start")({
+  head: () => ({
+    meta: [
+      { title: "Quick Start — konnect" },
+      { name: "description", content: "Create a temporary konnect profile, confirm your location, and choose how long you want to be available." },
+      { property: "og:title", content: "Quick Start — konnect" },
+      { property: "og:description", content: "Create a temporary konnect profile, confirm your location, and choose how long you want to be available." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: StartPage,
+});
 
 const INTERESTS = ["Tech", "Startup", "Design", "Music", "Food", "Sports", "Art", "Coffee", "Travel"];
 
